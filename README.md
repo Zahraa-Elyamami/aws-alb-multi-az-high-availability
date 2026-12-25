@@ -14,7 +14,7 @@ Single-server deployments create a single point of failure. This project impleme
 * **Security Group Chaining:**
   * `alb-public-sg`: Accepts inbound HTTP (TCP Port 80) from `0.0.0.0/0`.
   * `web-server-private-sg`: Restricts inbound HTTP (TCP Port 80) strictly to traffic originating from `alb-public-sg`, blocking direct internet access to backend servers.
-* **Automated Bootstrapping (EC2 User Data):** Provisioned Amazon Linux 2023 instances with a Bash User Data script that installs and enables Apache (`httpd`) at first boot and dynamically renders each server's internal VPC hostname.
+* **Automated Bootstrapping (EC2 User Data):**  See [userdata.sh](userdata.sh) for the EC2 User Data startup script that installs Apache and renders each server's private VPC hostname.
 
 ## Load Balancing & Automated Health Checks
 Verified round-robin traffic distribution across `us-west-2a` (`ip-10-0-128-154`) and `us-west-2b` (`ip-10-0-156-34`) with `200 OK` HTTP health checks on Port 80:
