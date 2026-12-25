@@ -19,7 +19,7 @@ Single-server deployments create a single point of failure. This project impleme
 ## Load Balancing & Automated Health Checks
 Verified round-robin traffic distribution across `us-west-2a` (`ip-10-0-128-154`) and `us-west-2b` (`ip-10-0-156-34`) with `200 OK` HTTP health checks on Port 80:
 
-![Healthy ALB Targets](2-alb-healthy-targets.png)
+![Healthy ALB Targets](2-alb-healthy-target.png)
 ![Browser Load Balancing Proof](3-alb-browser-round-robin.png)
 
 ## Fault Tolerance & Failover Testing
