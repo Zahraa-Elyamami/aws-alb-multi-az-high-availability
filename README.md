@@ -23,6 +23,9 @@ Verified round-robin traffic distribution across `us-west-2a` (`ip-10-0-128-154`
 ![Browser Load Balancing Proof](3-alb-browser-round-robin.png)
 
 ## Fault Tolerance & Failover Testing
-Simulated an Availability Zone / instance outage by stopping `web-server-az1` (`us-west-2a`). Verified that the ALB Target Group detected the state change (`Unused` / stopped), stopped routing requests to the offline node, and maintained 100% application uptime via `web-server-az2` (`us-west-2b`):
+## Fault Tolerance & Failover Testing
+Simulated an Availability Zone / instance outage by stopping `web-server-az1` (`us-west-2a`). Verified via the ALB Target Group and a 5-request Linux `curl` loop in WSL that the load balancer stopped routing traffic to the offline node and served 100% of requests (`HTTP 200 OK`) exclusively from `web-server-az2` (`ip-10-0-156-34`) with zero downtime:
 
 ![Failover Health Check Detection](4-failover-health-check.png)
+![WSL Curl Loop Failover Proof](5-failover-curl-proof.png)
+
